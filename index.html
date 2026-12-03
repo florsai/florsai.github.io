@@ -186,6 +186,7 @@ footer{border-top:2px solid var(--ink);padding:22px 0 30px;display:flex;justify-
 .stories.duo{grid-template-columns:repeat(3,1fr)}
 @media (max-width:700px){.stories.duo{grid-template-columns:1fr}}
 .stories.slides{grid-template-columns:repeat(2,1fr)}
+.reel-video{display:block;width:min(100%,380px);aspect-ratio:9/16;border-radius:14px;background:#000;margin:0 auto clamp(32px,4vw,56px)}
 @media (max-width:700px){.stories.slides{grid-template-columns:1fr}}
 .stories button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;aspect-ratio:var(--ar,9/16);background:var(--paper-2);box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .stories button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
@@ -615,7 +616,7 @@ const P = [
 {
   /* Lenguaje Visual (proyecto académico): campaña de donaciones para Shalom Bait.
      El afiche y las láminas del resumen viven en img/shalom-bait/ (exportados de Canva). */
-  id:"shalom-bait", img:"shalom-bait", b:"#59083E", bt:"#F1E3F1", pos:"50% 0%", ar:"16/9", slides:true,
+  id:"shalom-bait", img:"shalom-bait", b:"#59083E", bt:"#F1E3F1", pos:"50% 0%", ar:"16/9", slides:true, reelVideo:["reel.mp4","reel-poster.jpg"],
   brand:"Shalom Bait", dir:"img/shalom-bait/",
   gallery:[
     ["01-portada.jpg","Portada: Shalom Bait, proyecto de campaña para donaciones","Cover: Shalom Bait, a fundraising campaign project"],
@@ -631,7 +632,7 @@ const P = [
   ],
   es:{ title:"Shalom Bait — Sostené la red", quote:"“Nadie sale sola.”",
     meta:"Introducción al Lenguaje Visual · Universidad de Palermo · 2026 · Proyecto académico", award:"2.º puesto de la cátedra",
-    piecesTitle:"El proyecto, en resumen",
+    piecesTitle:"El proyecto, en resumen", reelTitle:"El reel de la campaña (con sonido)",
     tags:["Bien público","Fundraising","Lenguaje visual","Gráfica","Redes sociales","Meta Ads","Reel","BTL"],
     challenge:["Shalom Bait es una asociación civil argentina que, desde 2003, acompaña a mujeres en situación de violencia de género con asistencia, prevención y capacitación. Ya sabe acompañar: lo que necesita son recursos para poder seguir haciéndolo. El objetivo de la campaña es generar donaciones."],
     idea:["En lugar de inventar un lenguaje nuevo, tomé algo que ya forma parte de la identidad de la ONG —la red de apoyo, Red X Todas, #SeamosRed— y lo convertí en fundraising: “Sostené la red”.",
@@ -643,7 +644,7 @@ const P = [
     role:["Desarrollé el proyecto completo: la investigación de la organización, el concepto, el análisis visual del afiche, las piezas gráficas y de redes, el reel, la acción BTL y la presentación final."]},
   en:{ title:"Shalom Bait — Sostené la red", quote:"“Nadie sale sola.”", quoteSub:"(“No one gets out alone.”)",
     meta:"Introduction to Visual Language · Universidad de Palermo · 2026 · Academic project", award:"2nd place in class",
-    piecesTitle:"The project, in short",
+    piecesTitle:"The project, in short", reelTitle:"The campaign reel (with sound)",
     tags:["Public service","Fundraising","Visual language","Print","Social media","Meta Ads","Reel","BTL"],
     challenge:["Shalom Bait is an Argentine non-profit that, since 2003, has supported women facing gender-based violence through assistance, prevention and training. It already knows how to support women: what it needs is resources to keep doing it. The campaign's goal is to raise donations."],
     idea:["Instead of inventing a new language, I took something already part of the organization's identity — the support network, Red X Todas, #SeamosRed — and turned it into fundraising: “Sostené la red” (“Hold up the net”).",
@@ -1016,6 +1017,7 @@ function openCase(id){
     ${p.gallery?`<h3 class="eyebrow" style="margin-bottom:16px">${esc(d.piecesTitle||t('case.pieces'))}</h3><div class="stories${p.slides?' slides':''}"${p.ar?` style="--ar:${p.ar}"`:''}>${p.gallery.map(([f,es_,en_,vid])=>vid
       ? `<div class="vid"><video src="${p.dir+vid}" poster="${p.dir+f}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(lang==='es'?es_:en_)}"></video></div>`
       : `<button type="button" data-src="${p.dir+f}" data-cursor="${esc(t('photo.zoom'))}"><img src="${p.dir+f}" alt="${esc(lang==='es'?es_:en_)}" loading="lazy"></button>`).join('')}</div>`:''}
+    ${p.reelVideo?`<h3 class="eyebrow" style="margin:clamp(28px,3.5vw,48px) 0 16px">${esc(d.reelTitle)}</h3><video class="reel-video" src="${p.dir+p.reelVideo[0]}" poster="${p.dir+p.reelVideo[1]}" controls playsinline preload="metadata"></video>`:''}
     ${ok(v)?`<div class="video"><iframe src="${v}" title="${esc(p.brand)} — video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
   </div>
   <a class="next" href="#/${nx.id}"><small class="eyebrow">${esc(t('case.next'))} →</small><b>${esc(nx.brand)}</b></a>`;
