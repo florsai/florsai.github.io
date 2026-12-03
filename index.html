@@ -185,6 +185,8 @@ footer{border-top:2px solid var(--ink);padding:22px 0 30px;display:flex;justify-
 @media (max-width:520px){.stories{grid-template-columns:repeat(2,1fr)}}
 .stories.duo{grid-template-columns:repeat(3,1fr)}
 @media (max-width:700px){.stories.duo{grid-template-columns:1fr}}
+.stories.slides{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){.stories.slides{grid-template-columns:1fr}}
 .stories button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;aspect-ratio:var(--ar,9/16);background:var(--paper-2);box-shadow:0 1px 0 rgba(0,0,0,.08)}
 .stories button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
 .stories .vid{border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:var(--paper-2)}
@@ -318,7 +320,7 @@ footer{border-top:2px solid var(--ink);padding:22px 0 30px;display:flex;justify-
 
 <div class="stats" id="stats">
   <div class="stat"><b>9</b><span data-i18n="stat.1">campañas desarrolladas</span></div>
-  <div class="stat"><b>4</b><span data-i18n="stat.2">trabajos premiados</span></div>
+  <div class="stat"><b>5</b><span data-i18n="stat.2">trabajos premiados</span></div>
   <div class="stat"><b>1.º</b><span data-i18n="stat.3">puesto de la cátedra con LEGO Architecture BA</span></div>
   <div class="stat"><b>2</b><span data-i18n="stat.4">proyectos con clientes y briefs reales</span></div>
 </div>
@@ -611,6 +613,48 @@ const P = [
     role:["I developed the whole project: researching the issue, defining the target, the insight, the core message and the creative concept. I also built the rationale and the calendar, designed the assets and mockups, the social media kit and the final board."]}
 },
 {
+  /* Lenguaje Visual (proyecto académico): campaña de donaciones para Shalom Bait.
+     El afiche y las láminas del resumen viven en img/shalom-bait/ (exportados de Canva). */
+  id:"shalom-bait", img:"shalom-bait", b:"#59083E", bt:"#F1E3F1", pos:"50% 0%", ar:"16/9", slides:true,
+  brand:"Shalom Bait", dir:"img/shalom-bait/",
+  gallery:[
+    ["01-portada.jpg","Portada: Shalom Bait, proyecto de campaña para donaciones","Cover: Shalom Bait, a fundraising campaign project"],
+    ["02-campana.jpg","La campaña: Shalom Bait ya sabe acompañar, necesita recursos para seguir haciéndolo. Camino conceptual: Sostené la red","The campaign: Shalom Bait already knows how to support women; it needs resources to keep doing it. Conceptual path: Sostené la red (Hold up the net)"],
+    ["03-afiches.jpg","Serie de afiches: Nadie sale sola · Sin donantes, la red se rompe · Con tu aporte, la red se reconstruye","Poster series: No one gets out alone · Without donors, the net breaks · With your support, the net is rebuilt"],
+    ["04-empresas.jpg","Campaña para empresas: Quedar bien nunca hizo tanto bien","Corporate campaign: Looking good never did so much good"],
+    ["05-carrusel.jpg","Carrusel de Instagram para empresas","Instagram carousel for companies"],
+    ["06-meta-ads.jpg","Historias para Meta Ads: Sumá tu empresa a la red","Meta Ads stories: Add your company to the net"],
+    ["07-storyboard-reel.jpg","Storyboard del reel de testimonios “Sostené la red” (30 segundos)","Storyboard for the “Sostené la red” testimonial reel (30 seconds)"],
+    ["08-btl-lollapalooza.jpg","Acción BTL: stand de Shalom Bait en Lollapalooza Argentina","BTL action: Shalom Bait booth at Lollapalooza Argentina"],
+    ["09-juego.jpg","El juego: Conectá la red, un desafío de 60 segundos en equipo","The game: Connect the net, a 60-second team challenge"],
+    ["10-premios.jpg","Premios del desafío: tote bag y botella reutilizable","Challenge prizes: tote bag and reusable bottle"]
+  ],
+  es:{ title:"Shalom Bait — Sostené la red", quote:"“Nadie sale sola.”",
+    meta:"Introducción al Lenguaje Visual · Universidad de Palermo · 2026 · Proyecto académico", award:"2.º puesto de la cátedra",
+    piecesTitle:"El proyecto, en resumen",
+    tags:["Bien público","Fundraising","Lenguaje visual","Gráfica","Redes sociales","Meta Ads","Reel","BTL"],
+    challenge:["Shalom Bait es una asociación civil argentina que, desde 2003, acompaña a mujeres en situación de violencia de género con asistencia, prevención y capacitación. Ya sabe acompañar: lo que necesita son recursos para poder seguir haciéndolo. El objetivo de la campaña es generar donaciones."],
+    idea:["En lugar de inventar un lenguaje nuevo, tomé algo que ya forma parte de la identidad de la ONG —la red de apoyo, Red X Todas, #SeamosRed— y lo convertí en fundraising: “Sostené la red”.",
+          "El afiche central, “Nadie sale sola. Una red de apoyo puede volver a construir hogar.”, muestra a una mujer en el centro rodeada de personas conectadas que forman una casa. Los puntos, las líneas y los planos construyen la red; el violeta transmite contención, el verde esperanza y el lila cercanía."],
+    campaign:["La gráfica avanza en tres afiches: “Nadie sale sola”, “Sin donantes, la red se rompe” y “Con tu aporte, la red se reconstruye”.",
+              "En redes, una campaña para empresas bajo “Quedar bien nunca hizo tanto bien” (carrusel e historias para Meta Ads), historias para seguidores y un reel de testimonios de 30 segundos.",
+              "Como acción BTL, un stand en Lollapalooza Argentina con “Conectá la red”, un desafío en equipo de 60 segundos con premios, materiales informativos y un mail de seguimiento un mes después.",
+              "El proyecto obtuvo el segundo puesto de la cátedra de Dolores Sánchez."],
+    role:["Desarrollé el proyecto completo: la investigación de la organización, el concepto, el análisis visual del afiche, las piezas gráficas y de redes, el reel, la acción BTL y la presentación final."]},
+  en:{ title:"Shalom Bait — Sostené la red", quote:"“Nadie sale sola.”", quoteSub:"(“No one gets out alone.”)",
+    meta:"Introduction to Visual Language · Universidad de Palermo · 2026 · Academic project", award:"2nd place in class",
+    piecesTitle:"The project, in short",
+    tags:["Public service","Fundraising","Visual language","Print","Social media","Meta Ads","Reel","BTL"],
+    challenge:["Shalom Bait is an Argentine non-profit that, since 2003, has supported women facing gender-based violence through assistance, prevention and training. It already knows how to support women: what it needs is resources to keep doing it. The campaign's goal is to raise donations."],
+    idea:["Instead of inventing a new language, I took something already part of the organization's identity — the support network, Red X Todas, #SeamosRed — and turned it into fundraising: “Sostené la red” (“Hold up the net”).",
+          "The main poster, “No one gets out alone. A support network can rebuild a home.”, shows a woman at the center surrounded by connected people who form a house. Points, lines and planes build the net; violet conveys support, green hope and lilac closeness."],
+    campaign:["The print campaign unfolds in three posters: “No one gets out alone”, “Without donors, the net breaks” and “With your support, the net is rebuilt”.",
+              "On social media: a corporate campaign under “Looking good never did so much good” (carousel and Meta Ads stories), stories for followers and a 30-second testimonial reel.",
+              "As a BTL action, a booth at Lollapalooza Argentina with “Connect the net”, a 60-second team challenge with prizes, informational materials and a follow-up email a month later.",
+              "The project won second place in Dolores Sánchez's class."],
+    role:["I developed the whole project: researching the organization, the concept, the visual analysis of the poster, the print and social assets, the reel, the BTL action and the final presentation."]}
+},
+{
   id:"un-dulce-permiso", img:"un-dulce-permiso", b:"#4A2A1E", bt:"#F6E7C8", pos:"50% 0%",
   brand:"Un Dulce Permiso",
   es:{ title:"Un Dulce Permiso", quote:"“Factura va, envido viene, los muchachos se entretienen.”",
@@ -738,7 +782,7 @@ const CV = {
       ["Jul 2022","Introducción al Community Management","Domestika · Curso online",""],
       ["Jul 2022","Introducción a la fotografía","Domestika · Curso online",""]
     ],
-    awards:["1.º puesto de la cátedra — LEGO Architecture BA (Publicidad II): estrategia de medios","2.º puesto de la cátedra — Havanna (Campañas en Punto de Venta)","2.º puesto de la cátedra — A esta altura de la vida… ¿por qué no? (Campañas de Bien Público)","Trabajo premiado — KitKat (Publicidad III)"],
+    awards:["1.º puesto de la cátedra — LEGO Architecture BA (Publicidad II): estrategia de medios","2.º puesto de la cátedra — Havanna (Campañas en Punto de Venta)","2.º puesto de la cátedra — A esta altura de la vida… ¿por qué no? (Campañas de Bien Público)","2.º puesto de la cátedra — Shalom Bait (Introducción al Lenguaje Visual)","Trabajo premiado — KitKat (Publicidad III)"],
     skills:["Meta Business Suite","Métricas e insights de Instagram y TikTok","Calendarización de contenidos","Redacción publicitaria","Canva","Edits (Meta)","ChatGPT","Claude","Gemini","Canva IA","Excel (tablas dinámicas, reportes)","Google Workspace"],
     langs:["Español — nativo","Inglés — B2 (First Certificate, Cambridge)","Hebreo — básico"]
   },
@@ -759,7 +803,7 @@ const CV = {
       ["Jul 2022","Introduction to Community Management","Domestika · Online course",""],
       ["Jul 2022","Introduction to Photography","Domestika · Online course",""]
     ],
-    awards:["1st place in class — LEGO Architecture BA (Advertising II): media strategy","2nd place in class — Havanna (Point-of-Sale Campaigns)","2nd place in class — A esta altura de la vida… ¿por qué no? (Public Service Campaigns)","Award-winning project — KitKat (Advertising III)"],
+    awards:["1st place in class — LEGO Architecture BA (Advertising II): media strategy","2nd place in class — Havanna (Point-of-Sale Campaigns)","2nd place in class — A esta altura de la vida… ¿por qué no? (Public Service Campaigns)","2nd place in class — Shalom Bait (Introduction to Visual Language)","Award-winning project — KitKat (Advertising III)"],
     skills:["Meta Business Suite","Instagram & TikTok metrics and insights","Content calendars","Copywriting","Canva","Edits (Meta)","ChatGPT","Claude","Gemini","Canva AI","Excel (pivot tables, reports)","Google Workspace"],
     langs:["Spanish — native","English — B2 (First Certificate, Cambridge)","Hebrew — basic"]
   }
@@ -969,7 +1013,7 @@ function openCase(id){
     <div class="case-tags">${d.tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
     ${ok(u)?`<div class="board" id="board" data-cursor="${esc(t('case.zoom'))}"><img src="${u}" alt="${esc(p.brand)} — ${esc(d.title)}"><span class="hint">${esc(t('case.zoom'))}</span></div>`:''}
     ${p.mockups?`<h3 class="eyebrow" style="margin:clamp(28px,3.5vw,48px) 0 16px">${esc(d.mockupsTitle)}</h3><div class="stories duo" style="--ar:${p.mockups.ar};margin-bottom:clamp(32px,4vw,56px)">${p.mockups.items.map(([f,es_,en_])=>`<button type="button" data-src="${p.dir+f}" data-cursor="${esc(t('photo.zoom'))}"><img src="${p.dir+f}" alt="${esc(lang==='es'?es_:en_)}" loading="lazy"></button>`).join('')}</div>`:''}
-    ${p.gallery?`<h3 class="eyebrow" style="margin-bottom:16px">${esc(d.piecesTitle||t('case.pieces'))}</h3><div class="stories"${p.ar?` style="--ar:${p.ar}"`:''}>${p.gallery.map(([f,es_,en_,vid])=>vid
+    ${p.gallery?`<h3 class="eyebrow" style="margin-bottom:16px">${esc(d.piecesTitle||t('case.pieces'))}</h3><div class="stories${p.slides?' slides':''}"${p.ar?` style="--ar:${p.ar}"`:''}>${p.gallery.map(([f,es_,en_,vid])=>vid
       ? `<div class="vid"><video src="${p.dir+vid}" poster="${p.dir+f}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(lang==='es'?es_:en_)}"></video></div>`
       : `<button type="button" data-src="${p.dir+f}" data-cursor="${esc(t('photo.zoom'))}"><img src="${p.dir+f}" alt="${esc(lang==='es'?es_:en_)}" loading="lazy"></button>`).join('')}</div>`:''}
     ${ok(v)?`<div class="video"><iframe src="${v}" title="${esc(p.brand)} — video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
